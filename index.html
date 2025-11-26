@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>CSS Grid layout</title>
+
+<style>
+    body {
+        background: #1f1f1f;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 40px 0;
+        text-align: center;
+        color: white;
+        
+    }
+
+    h1 {
+        margin-bottom: 40px;
+        font-size: 48px;
+        font-weight: bold;
+        text-align:center;
+    }
+
+    .container {
+        width: 1000px;
+        height:600px;
+        margin :auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+
+    .frame {
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0px 0px 20px rgba(0,0,0,0.5);
+    }
+
+    .topbar {
+        background: #e6e6e6;
+        height: 25px;
+        display: flex;
+        align-items: center;
+        padding-left: 10px;
+        gap: 6px;
+    }
+
+    .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+    }
+
+    .r { background: #ff6f61; }   /* red */
+    .o { background:#ff7f50; opacity:0.9;}  /*orange*/
+    .lo {background:#ffab52; }   /*light orange*/
+    .g { background: #06ab8a; }   /* green */
+    .lg { background: #43c4ab; }/*light green*/
+    .llg { background: #4fe3c7;}    /* light blue */
+
+    .layout {
+        padding: 10px;
+        display: grid;
+        gap: 8px;
+        height: 130px;
+    }
+</style>
+</head>
+
+<body>
+
+
+<div class="container">
+
+    <!-- 1 -->
+    <div class="frame">
+        <div class="topbar">
+            <div class="dot r"></div><div class="dot g"></div>
+        </div>
+        <div class="layout" style="grid-template-columns: repeat(3,1fr); grid-template-rows: 1fr 1fr;">
+            <div class="r"></div><div class="o"></div><div class="lo"></div>
+            <div class="g"></div><div class="lg"></div><div class="llg"></div>
+        </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="frame">
+        <div class="topbar">
+            <div class="dot r"></div><div class="dot g"></div>
+        </div>
+        <div class="layout" style="grid-template-columns:repeat(3,1fr); grid-template-rows: 1fr 1fr;">
+            <div class="r" style="grid-column:span 2;" ></div>
+            <div class="lo" style="grid-row:span 2;"></div>
+            <div class="g" style="width:90px;"></div><div class="lg"></div>
+            
+        </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="frame">
+        <div class="topbar">
+            <div class="dot r"></div><div class="dot g"></div>
+        </div>
+        <div class="layout" style="grid-template-columns: 1fr 2fr; grid-template-rows: 1fr 1fr 1fr;">
+            <div class="lo" style="grid-column: 1/3;"></div>
+            <div class="g" style="width:70px; height:60px;"></div>
+            <div class="r" style="width:220px" ></div>
+            <div class="lg" style="grid-column: 1/3;"></div>
+        </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="frame">
+        <div class="topbar">
+            <div class="dot r"></div><div class="dot g"></div>
+        </div>
+        <div class="layout" style="grid-template-columns:1fr 1fr 1fr 1fr; grid-template-rows: 1fr 1fr 1fr;">
+        <div class="o" style="grid-column: span 2;"></div>
+        <div class="r" style="grid-column: span 2;" ></div>
+        <div class="g" style="width:100px;height: 70px;"></div>
+        <div class="lg" style="grid-column: span 3;"></div>
+        <div class="lo" style="grid-column: span 4;"></div>
+        </div>
+</div>
+
+    <!-- 5 -->
+  <div class="frame">
+
+        <div class="topbar">
+
+            <div class="dot r"></div><div class="dot g"></div>
+
+        </div>
+
+        <div class="layout" style="grid-template-columns: repeat(6,1fr); grid-template-rows: repeat(3,1fr);">
+
+            <div class="g"></div><div class="o"></div><div class="lg"></div><div class="r"></div><div class="llg"></div><div class="o"></div>
+
+            <div class="lo"></div><div class="g"></div><div class="o"></div><div class="lg"></div><div class="lo"></div><div class="r"></div>
+
+            <div class="g"></div><div class="r"></div><div class="llg"></div><div class="o"></div><div class="g"></div><div class="llg"></div>
+
+        </div>
+
+    </div>
+
+    <!-- 6 -->
+    <div class="frame">
+        <div class="topbar">
+            <div class="dot r"></div><div class="dot g"></div>
+        </div>
+
+        <div class="layout" style="grid-template-columns:repeat(4,1fr); grid-template-rows: 1fr  1fr 1fr 1fr 1fr;">
+
+          <div class="r" style="grid-column: span 2;"></div>
+            <div class="g"></div>
+            <div class="lo"></div>
+            <div class="o"></div>
+            <div class="g"></div>
+            <div class="lg"></div>
+             <div class="null"></div> 
+             <div class="lo" style="grid-column: span 2;grid-row: span 2;"></div>
+           <div class="lg"></div>
+            <div class="r"></div>
+             <div class="g"></div>
+             <div class="null"></div>
+             <div class="llg" style="grid-column: span 3;"></div>
+            <div class="lo"></div>
+            <div style="display:grid; gap:8px;">
+                
+            </div>
+            
+        
+         
+        </div>
+    </div>
+
+    <!-- 7 -->
+   <div class="frame">
+        <div class="topbar">
+            <div class="dot r"></div><div class="dot g"></div>
+        </div>
+        <div class="layout" style="grid-template-columns: 2fr 1fr;grid-template-rows: 1fr 1fr;gap:10px;">
+            <div class="lo" style="height:30px; width:160px;"></div>
+            <div class="llg" style="height:30px; width:130px;"></div>
+            <div class="r" style="height:px;"></div>
+            <!-- FIXED BIG GREEN -->
+            <div class="g" style="padding:6px; box-sizing:border-box;">
+              <div style="display: grid;
+                  grid-template-columns: 1fr 1fr;
+                  grid-template-rows: 0.28fr 0.72fr;
+                  gap: 6px;
+                  height: 100%;
+                  width: 100%;">
+                
+                <!-- Top full strip -->
+                <div style="grid-column:1/3; background:#6edcd1; height:30px;"></div>
+                <!-- Middle-left -->
+                <div style="background:#1aa182; padding:6px; border-radius:0px; display:flex; flex-direction:column; gap:5px;">
+                    <div style="flex:1;"></div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; height:35px;">
+                        <div style="background:#1aa182; border-radius:0px; height:20px;"></div>
+                    </div>
+                </div>
+                <!-- Middle-right -->
+                <div style="background:#ffa86a; border-radius:0px ;height:100%;"></div>
+              </div>
+            </div>
+        </div>
+    </div>
+    <!-- 8 -->
+    <div class="frame">
+        <div class="topbar">
+            <div class="dot r"></div><div class="dot g"></div>
+        </div>
+        <div class="layout" style="grid-template-columns: repeat(5,1fr); grid-template-rows: 1fr 1fr 1fr;">
+            <div class="r"></div><div class="lo"></div><div class="llg"></div><div class="lg"></div><div class="g"></div>
+            <div class="lo"></div><div class="r"></div><div class="o" style="grid-column: span 3;"></div>
+            <div class="llg" style="grid-column: 1/6;"></div>
+        </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="frame">
+        <div class="topbar">
+            <div class="dot r"></div><div class="dot g"></div>
+        </div>
+        <div class="layout" style="grid-template-columns: repeat(3,1fr); grid-template-rows: 1fr 1fr 1fr;">
+         <div class="o" style="grid-column: 1/4;"></div> 
+        <div class="g" style="grid-row: span 2;"></div>
+         <div class="llg" style="grid-column: span 2;"></div>
+         <div class="r"></div>
+         <div class="lo"></div>
+        </div> 
+    </div>
+    </div>
+
+</div>
+    <h1>CSS Grid</h1>
+
+</body>
+</html>
